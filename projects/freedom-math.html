@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Freedom Math | Money Rules Calculator</title>
+<meta name="description" content="Interactive personal-finance calculator for rules of thumb — compute your freedom number, living cap, rent ceiling, monthly investing, fun money, and emergency fund with fully editable rules.">
+<link rel="icon" type="image/svg+xml" href="../images/favicon-freedom-math.svg">
+<link rel="alternate icon" href="../favicon.ico">
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--ink:#1d2320;--mute:#68736d;--line:#e3e0d6;--accent:#0f8a5f;--hero:#0f8a5f;--p0:#e0674a;--p1:#0f8a5f;--p2:#e8b030;--p3:#5b7fd6;--p4:#a661c9;--p5:#2fa3b8;--rest:#c9cfc8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121715;--card:#1b231f;--ink:#eef2ee;--mute:#9aa7a0;--line:#2b3630;--accent:#3ed39a;--hero:#14674a;--rest:#46514b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121715;--card:#1b231f;--ink:#eef2ee;--mute:#9aa7a0;--line:#2b3630;--accent:#3ed39a;--hero:#14674a;--rest:#46514b;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;transition:background .2s,color .2s}
+main{max-width:540px;margin:0 auto;padding:18px 16px 44px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.back-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--mute);text-decoration:none;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);transition:color .15s,border-color .15s}
+.back-link:hover{color:var(--accent);border-color:var(--accent)}
+.theme-btn{width:auto;padding:6px 11px;font-size:13px;font-weight:600;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:10px;transition:color .15s,border-color .15s}
+.theme-btn:hover{color:var(--ink);border-color:var(--accent)}
+body.embedded .back-link{display:none}
+body.embedded .topbar{justify-content:flex-end;margin-bottom:6px}
+h1{font:800 28px/1.1 Georgia,"Times New Roman",serif;margin:6px 0 4px;letter-spacing:-.5px}
+.sub{color:var(--mute);margin:0 0 16px;font-size:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+label{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.row{display:flex;gap:8px}
+input,select,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;width:100%;min-width:0}
+#inc{font-size:30px;font-weight:800;padding:10px 12px}
+#cur{width:92px;flex:none;font-weight:700;text-transform:uppercase}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.opt{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt input{padding:9px 12px}
+.bar{display:flex;height:16px;border-radius:9px;overflow:hidden;margin:16px 0 6px;background:var(--line)}
+.bar i{display:block;height:100%;transition:width .35s}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute);margin-bottom:14px}
+.leg b{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.grid{display:grid;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s,border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--accent);box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.card:active{transform:scale(.985)}
+.n{position:absolute;top:12px;right:14px;font:800 12px Georgia,serif;color:var(--mute)}
+.card h2{margin:0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding-right:20px}
+.amt{font:800 32px/1.15 Georgia,"Times New Roman",serif;margin:4px 0 2px;color:var(--accent);word-break:break-word}
+.how{font-size:13px;color:var(--mute)}
+.how code{font:600 12px ui-monospace,Menlo,monospace;background:var(--bg);padding:2px 6px;border-radius:6px;color:var(--ink)}
+.hero{background:var(--hero);border-color:var(--hero)}
+.hero:hover{border-color:var(--hero);box-shadow:0 8px 22px rgba(15,138,95,.22)}
+.hero h2,.hero .how,.hero .n{color:rgba(255,255,255,.85)}
+.hero .amt{color:#fff;font-size:38px}
+.hero .how code{background:rgba(255,255,255,.2);color:#fff}
+.est{margin-top:10px;font-size:14px}
+.est b{font-size:18px;font-family:Georgia,serif}
+.btns{display:flex;gap:8px;margin-top:12px}
+button{cursor:pointer;font-weight:700;text-align:center;transition:opacity .15s,border-color .15s}
+button:hover{border-color:var(--accent)}
+button.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+button.pri:hover{opacity:.92}
+button.sm{width:auto;padding:6px 12px;font-size:13px}
+#set{margin-top:10px;display:none}
+#set.on{display:block}
+.rl{border-top:1px solid var(--line);padding:12px 0}
+.rl:first-of-type{border-top:0}
+.rl .l1{display:flex;gap:8px}
+.rl .l2{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:14px}
+.rl .l2 select{width:112px;padding:9px}
+.rl .l2 input[type=text]{width:82px;padding:9px}
+.rl .l2 label{display:flex;align-items:center;gap:5px;margin:0;text-transform:none;letter-spacing:0;font-size:13px;white-space:nowrap}
+.rl .l2 input[type=checkbox]{width:20px;height:20px;padding:0}
+.rl .nt{font-size:13px;padding:8px 12px}
+.x{width:44px;flex:none;padding:0;color:#d4503a}
+.hint{font-size:12px;color:var(--mute);margin:0 0 4px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:20px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;max-width:90%}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.foot{margin-top:18px;font-size:12px;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<div class="topbar">
+  <a class="back-link" href="../index.html#portfolio">&#8592; Back to Portfolio</a>
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle color theme">Theme</button>
+</div>
+
+<h1>Freedom Math</h1>
+<p class="sub">Type your monthly income. Tap any card to copy its number. Every rule is editable under Settings.</p>
+
+<div class="panel">
+  <label for="inc">Monthly income (after tax)</label>
+  <div class="row">
+    <input id="inc" type="text" inputmode="decimal" placeholder="0" autocomplete="off">
+    <input id="cur" type="text" maxlength="3" value="USD" aria-label="Currency code" list="cl" autocomplete="off">
+    <datalist id="cl"><option value="USD"><option value="EUR"><option value="GBP"><option value="CAD"><option value="AUD"><option value="CHF"><option value="JPY"><option value="INR"><option value="ZAR"><option value="BRL"></datalist>
+  </div>
+  <div class="opt">
+    <div><label for="exp">Real monthly expenses</label><input id="exp" type="text" inputmode="decimal" placeholder="optional"></div>
+    <div><label for="ret">Yearly return %</label><input id="ret" type="text" inputmode="decimal" value="7"></div>
+  </div>
+</div>
+
+<div class="bar" id="bar"></div>
+<div class="leg" id="leg"></div>
+
+<div class="grid" id="grid"></div>
+
+<div class="panel est" id="est"></div>
+
+<div class="btns"><button id="tg" type="button">⚙ Settings</button></div>
+<div class="panel" id="set">
+  <p class="hint">Edit names, multipliers and notes. A multiplier of 0.2 means 20%. “Expenses” rules use your real monthly expenses (or your living cap if you leave that empty). Ticking “Split” shows an income-based rule in the bar above.</p>
+  <div id="rules"></div>
+  <div class="btns"><button id="add" class="pri" type="button">+ Add rule</button><button id="rst" type="button">Reset to defaults</button></div>
+</div>
+
+<p class="foot">Defaults are common personal-finance rules of thumb — starting points, not strict rules. General information, not financial advice.</p>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+if(window.self!==window.top)document.body.classList.add("embedded");
+
+var root=document.documentElement,themeBtn=$("themeBtn");
+function isDark(){
+ var t=root.getAttribute("data-theme");
+ if(t)return t==="dark";
+ return window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+function syncThemeBtn(){themeBtn.textContent=isDark()?"☀ Light":"☾ Dark"}
+try{var savedTheme=localStorage.getItem("fm_theme");if(savedTheme==="light"||savedTheme==="dark")root.setAttribute("data-theme",savedTheme)}catch(e){}
+syncThemeBtn();
+themeBtn.onclick=function(){
+ var next=isDark()?"light":"dark";
+ root.setAttribute("data-theme",next);
+ try{localStorage.setItem("fm_theme",next)}catch(e){}
+ syncThemeBtn();
+};
+
+var PAL=["--p0","--p1","--p2","--p3","--p4","--p5"];
+function defaults(){return [
+ {id:"free",t:"Freedom number",m:300,b:"i",s:0,d:"Invested = never work again"},
+ {id:"live",t:"Living expenses cap",m:.5,b:"i",s:1,d:"Housing, groceries, transport, bills"},
+ {id:"rent",t:"Rent ceiling",m:.35,b:"i",s:0,d:"Maximum on rent each month"},
+ {id:"inv",t:"Invest every month",m:.2,b:"i",s:1,d:"Builds long-term wealth"},
+ {id:"fun",t:"Fun money",m:.05,b:"i",s:1,d:"Spend it guilt-free"},
+ {id:"emg",t:"Emergency fund",m:3,b:"e",s:0,d:"Minimum, in a high-yield savings account"}
+]}
+var rules=defaults();
+function num(v){v=String(v).replace(/[^0-9.,]/g,"");if(v.indexOf(",")>-1&&v.indexOf(".")<0&&/,\d{1,2}$/.test(v))v=v.replace(",",".");v=v.replace(/,/g,"");var n=parseFloat(v);return isFinite(n)&&n>0?n:0}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fmt(v){var c=($("cur").value||"USD").toUpperCase();try{return new Intl.NumberFormat(undefined,{style:"currency",currency:c,maximumFractionDigits:v<100&&v%1?2:0}).format(v)}catch(e){return Math.round(v).toLocaleString()}}
+function save(){try{localStorage.setItem("fm2",JSON.stringify({i:$("inc").value,e:$("exp").value,r:$("ret").value,c:$("cur").value,rules:rules}))}catch(e){}}
+function load(){try{var s=JSON.parse(localStorage.getItem("fm2")||"null");if(s){$("inc").value=s.i||"";$("exp").value=s.e||"";$("ret").value=s.r||"7";$("cur").value=s.c||"USD";if(s.rules&&s.rules.length)rules=s.rules}}catch(e){}}
+var tt;function toast(m){var t=$("toast");t.textContent=m;t.className="toast on";clearTimeout(tt);tt=setTimeout(function(){t.className="toast"},1400)}
+function copy(txt){try{navigator.clipboard.writeText(txt).then(function(){toast("Copied "+txt)},function(){toast(txt)})}catch(e){toast(txt)}}
+function find(id){for(var i=0;i<rules.length;i++)if(rules[i].id===id)return rules[i]}
+
+function calc(){
+ var I=num($("inc").value),E=num($("exp").value),live=find("live"),fb=0;
+ var exp=E;if(!exp&&live){exp=I*live.m;fb=1}
+ function val(r){return r.b==="e"?exp*r.m:I*r.m}
+ return {I:I,E:E,exp:exp,fb:fb,val:val}
+}
+
+function render(){
+ var c=calc(),I=c.I;
+ var g=$("grid");g.innerHTML="";
+ rules.forEach(function(r,i){
+  var d=document.createElement("div");d.className="card"+(i===0?" hero":"");
+  var v=c.val(r),ok=r.b==="e"?c.exp>0:I>0;
+  var src=r.b==="e"?(c.E?"your expenses":"expenses"+(c.fb?" (living cap)":"")):"income";
+  d.innerHTML='<span class="n">'+(i+1)+'</span><h2>'+esc(r.t)+'</h2><div class="amt">'+(ok?fmt(v):"—")+'</div><div class="how"><code>'+src+' × '+r.m+'</code> '+esc(r.d||"")+'</div>';
+  d.onclick=function(){if(ok)copy(fmt(v))};
+  g.appendChild(d);
+ });
+ var bar=$("bar"),leg=$("leg"),h="",l="",sum=0,k=0;
+ rules.forEach(function(r){if(r.s&&r.b==="i"&&r.m>0){var p=Math.round(r.m*1000)/10,col="var("+PAL[k%6]+")";k++;sum+=p;
+  h+='<i style="width:'+p+'%;background:'+col+'"></i>';l+='<span><b style="background:'+col+'"></b>'+esc(r.t)+" "+p+"%</span>"}});
+ var rest=Math.max(0,Math.round((100-sum)*10)/10);
+ if(sum>100)l+='<span style="color:#d4503a">Split is over 100%</span>';
+ else{h+='<i style="width:'+rest+'%;background:var(--rest)"></i>';l+='<span><b style="background:var(--rest)"></b>Flexible '+rest+"%</span>"}
+ bar.innerHTML=h;leg.innerHTML=l;
+
+ var est=$("est"),ret=num($("ret").value),inv=find("inv"),fr=find("free");
+ var msg="Add your income to see roughly how long investing takes to reach your freedom number.";
+ if(inv&&fr&&I&&c.val(inv)>0){
+  var r=ret/1200,cc=c.val(inv),T=c.val(fr);
+  var mo=r>0?Math.log(1+T*r/cc)/Math.log(1+r):T/cc,y=Math.floor(mo/12),m=Math.round(mo%12);if(m===12){y++;m=0}
+  msg="Investing "+fmt(cc)+" a month at "+(ret||0)+"% a year reaches "+fmt(T)+" in about <b>"+y+" yr"+(m?" "+m+" mo":"")+"</b>."}
+ else if(!inv||!fr)msg="The years estimate needs rules with the ids “inv” and “free”. Reset to defaults to restore them.";
+ est.innerHTML='<label>Rough time to freedom</label>'+msg;
+ save();
+}
+
+function build(){
+ var h="";
+ rules.forEach(function(r,i){
+  h+='<div class="rl" data-i="'+i+'"><div class="l1"><input data-f="t" value="'+esc(r.t)+'" aria-label="Name"><button class="x" data-del="'+i+'" aria-label="Delete rule">✕</button></div>'+
+  '<div class="l2"><select data-f="b"><option value="i"'+(r.b==="i"?" selected":"")+'>Income</option><option value="e"'+(r.b==="e"?" selected":"")+'>Expenses</option></select> ×'+
+  '<input type="text" inputmode="decimal" data-f="m" value="'+r.m+'" aria-label="Multiplier">'+
+  '<label><input type="checkbox" data-f="s"'+(r.s?" checked":"")+'>Split</label></div>'+
+  '<input class="nt" data-f="d" value="'+esc(r.d||"")+'" placeholder="Note" aria-label="Note"></div>'});
+ $("rules").innerHTML=h;
+}
+$("rules").addEventListener("input",function(e){
+ var el=e.target,row=el.closest(".rl");if(!row)return;var r=rules[+row.dataset.i],f=el.dataset.f;
+ if(f==="t"||f==="d")r[f]=el.value;
+ else if(f==="m")r.m=num(el.value);
+ else if(f==="b")r.b=el.value;
+ else if(f==="s")r.s=el.checked?1:0;
+ render();
+});
+$("rules").addEventListener("click",function(e){
+ var d=e.target.getAttribute("data-del");if(d===null)return;
+ rules.splice(+d,1);build();render();
+});
+$("add").onclick=function(){rules.push({id:"c"+Date.now(),t:"New rule",m:.1,b:"i",s:0,d:""});build();render();var r=$("rules").lastChild;if(r&&r.scrollIntoView)r.scrollIntoView({block:"center"})};
+$("rst").onclick=function(){rules=defaults();$("ret").value="7";build();render();toast("Reset to default rules")};
+$("tg").onclick=function(){$("set").classList.toggle("on");$("tg").textContent=$("set").classList.contains("on")?"⚙ Hide settings":"⚙ Settings"};
+["inc","exp","ret","cur"].forEach(function(i){$(i).addEventListener("input",render)});
+load();build();render();
+})();
+</script>
+</body>
+</html>

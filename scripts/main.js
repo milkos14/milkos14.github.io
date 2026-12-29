@@ -16,6 +16,55 @@ $(document).ready(function() {
   }
 
   GetMyAge();
+
+  // Dark / Light mode toggle (shared with mini-projects via fm_theme)
+  function isDarkTheme() {
+    var t = document.documentElement.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+
+  function syncThemeUI() {
+    var dark = isDarkTheme();
+    var $btn = $('#themeToggle');
+    if (!$btn.length) return;
+    $btn.find('i').attr('class', dark ? 'fa fa-sun-o' : 'fa fa-moon-o');
+    $btn.find('.cc-theme-label').text(dark ? 'Light' : 'Dark');
+    $btn.attr('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    $btn.attr('title', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+
+  syncThemeUI();
+
+  $('#themeToggle').on('click', function() {
+    var next = isDarkTheme() ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('fm_theme', next); } catch (e) {}
+    syncThemeUI();
+
+    // Sync live preview iframe if open
+    var frame = document.getElementById('projectPreviewFrame');
+    if (frame && frame.contentDocument && frame.contentDocument.documentElement) {
+      try {
+        frame.contentDocument.documentElement.setAttribute('data-theme', next);
+      } catch (e) {}
+    }
+  });
+
+  // Interactive project preview modal
+  $('#projectPreviewModal').on('show.bs.modal', function(event) {
+    var trigger = $(event.relatedTarget);
+    var title = trigger.data('project-title') || 'Project Preview';
+    var src = trigger.data('project-src');
+    var modal = $(this);
+    modal.find('#projectPreviewModalLabel').text(title);
+    if (src) {
+      modal.find('#projectPreviewFrame').attr('src', src);
+      modal.find('#projectPreviewExternal').attr('href', src);
+    }
+  }).on('hidden.bs.modal', function() {
+    $(this).find('#projectPreviewFrame').attr('src', 'about:blank');
+  });
 });
 
 // Smooth scroll for links with hashes
