@@ -8089,6 +8089,141 @@ a.credit {
   max-width: 620px;
 }
 
+.cc-project-modal .modal-dialog.cc-modal-wide {
+  max-width: 1020px;
+}
+
+/* Driving School Preview Mockup */
+.cc-project-preview-navy {
+  background: linear-gradient(135deg, #0e2742 0%, #163a5f 60%, #24527a 100%);
+}
+
+.cc-ds-mock {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 12px;
+  -webkit-box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
+          box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
+  -webkit-transition: -webkit-transform 0.25s ease;
+  transition: transform 0.25s ease;
+  text-align: left;
+}
+
+.cc-project-preview:hover .cc-ds-mock {
+  -webkit-transform: scale(1.03);
+          transform: scale(1.03);
+}
+
+.cc-ds-mock-bar {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  padding-bottom: 8px;
+  margin-bottom: 9px;
+  border-bottom: 1px solid #d8e1ec;
+}
+
+.cc-ds-mock-brand {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #163a5f;
+}
+
+.cc-ds-mock-loc {
+  font-size: 9px;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.cc-ds-mock-hero {
+  background: #eef4fa;
+  border-radius: 9px;
+  padding: 11px 12px;
+  margin-bottom: 9px;
+}
+
+.cc-ds-mock-badge {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  color: #78350f;
+  background: #fffbeb;
+  border: 1px solid #f59e0b;
+  border-radius: 10px;
+  padding: 2px 7px;
+  margin-bottom: 5px;
+}
+
+.cc-ds-mock-title {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #163a5f;
+  margin-bottom: 8px;
+}
+
+.cc-ds-mock-cta {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 6px;
+}
+
+.cc-ds-btn-pri {
+  display: inline-block;
+  background: #163a5f;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+
+.cc-ds-btn-sec {
+  display: inline-block;
+  background: #ffffff;
+  color: #163a5f;
+  border: 1px solid #163a5f;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.cc-ds-mock-pills {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 6px;
+}
+
+.cc-ds-mock-pills span {
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
+  text-align: center;
+  font-size: 9px;
+  font-weight: 700;
+  color: #163a5f;
+  background: #f7f9fc;
+  border: 1px solid #d8e1ec;
+  border-radius: 6px;
+  padding: 5px 4px;
+}
+
 .cc-project-modal .modal-header {
   padding: 14px 20px;
   border-bottom: 1px solid #e9ecef;
@@ -8322,6 +8457,48 @@ html[data-theme="dark"] .cc-project-card:hover {
 
 html[data-theme="dark"] .cc-project-preview {
   background: linear-gradient(135deg, #0d261c 0%, #14533c 55%, #1f542c 100%);
+}
+
+html[data-theme="dark"] .cc-project-preview-navy {
+  background: linear-gradient(135deg, #091829 0%, #102a46 55%, #1a3f63 100%);
+}
+
+html[data-theme="dark"] .cc-ds-mock {
+  background: #141c24;
+  border: 1px solid #263545;
+}
+
+html[data-theme="dark"] .cc-ds-mock-bar {
+  border-bottom-color: #263545;
+}
+
+html[data-theme="dark"] .cc-ds-mock-brand,
+html[data-theme="dark"] .cc-ds-mock-title {
+  color: #e6eef7;
+}
+
+html[data-theme="dark"] .cc-ds-mock-loc {
+  color: #93a7bd;
+}
+
+html[data-theme="dark"] .cc-ds-mock-hero {
+  background: #1b2836;
+}
+
+html[data-theme="dark"] .cc-ds-btn-pri {
+  background: #2b6cb0;
+}
+
+html[data-theme="dark"] .cc-ds-btn-sec {
+  background: transparent;
+  color: #90cdf4;
+  border-color: #4a6b8a;
+}
+
+html[data-theme="dark"] .cc-ds-mock-pills span {
+  background: #1b2836;
+  border-color: #263545;
+  color: #cbd8e6;
 }
 
 html[data-theme="dark"] .cc-fm-mock {

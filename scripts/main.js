@@ -56,8 +56,10 @@ $(document).ready(function() {
     var trigger = $(event.relatedTarget);
     var title = trigger.data('project-title') || 'Project Preview';
     var src = trigger.data('project-src');
+    var size = trigger.data('modal-size');
     var modal = $(this);
     modal.find('#projectPreviewModalLabel').text(title);
+    modal.find('.modal-dialog').toggleClass('cc-modal-wide', size === 'wide');
     if (src) {
       modal.find('#projectPreviewFrame').attr('src', src);
       modal.find('#projectPreviewExternal').attr('href', src);

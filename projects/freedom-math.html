@@ -30,7 +30,7 @@ label{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-tra
 .row{display:flex;gap:8px}
 input,select,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;width:100%;min-width:0}
 #inc{font-size:30px;font-weight:800;padding:10px 12px}
-#cur{width:92px;flex:none;font-weight:700;text-transform:uppercase}
+#cur{width:108px;flex:none;font-weight:700;cursor:pointer;padding:10px 8px}
 input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .opt{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .opt input{padding:9px 12px}
@@ -92,8 +92,18 @@ button.sm{width:auto;padding:6px 12px;font-size:13px}
   <label for="inc">Monthly income (after tax)</label>
   <div class="row">
     <input id="inc" type="text" inputmode="decimal" placeholder="0" autocomplete="off">
-    <input id="cur" type="text" maxlength="3" value="USD" aria-label="Currency code" list="cl" autocomplete="off">
-    <datalist id="cl"><option value="USD"><option value="EUR"><option value="GBP"><option value="CAD"><option value="AUD"><option value="CHF"><option value="JPY"><option value="INR"><option value="ZAR"><option value="BRL"></datalist>
+    <select id="cur" aria-label="Currency">
+      <option value="USD">USD ($)</option>
+      <option value="EUR">EUR (&euro;)</option>
+      <option value="GBP">GBP (&pound;)</option>
+      <option value="CAD">CAD ($)</option>
+      <option value="AUD">AUD ($)</option>
+      <option value="CHF">CHF</option>
+      <option value="JPY">JPY (&yen;)</option>
+      <option value="INR">INR (&#8377;)</option>
+      <option value="ZAR">ZAR (R)</option>
+      <option value="BRL">BRL (R$)</option>
+    </select>
   </div>
   <div class="opt">
     <div><label for="exp">Real monthly expenses</label><input id="exp" type="text" inputmode="decimal" placeholder="optional"></div>
@@ -154,7 +164,7 @@ function num(v){v=String(v).replace(/[^0-9.,]/g,"");if(v.indexOf(",")>-1&&v.inde
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fmt(v){var c=($("cur").value||"USD").toUpperCase();try{return new Intl.NumberFormat(undefined,{style:"currency",currency:c,maximumFractionDigits:v<100&&v%1?2:0}).format(v)}catch(e){return Math.round(v).toLocaleString()}}
 function save(){try{localStorage.setItem("fm2",JSON.stringify({i:$("inc").value,e:$("exp").value,r:$("ret").value,c:$("cur").value,rules:rules}))}catch(e){}}
-function load(){try{var s=JSON.parse(localStorage.getItem("fm2")||"null");if(s){$("inc").value=s.i||"";$("exp").value=s.e||"";$("ret").value=s.r||"7";$("cur").value=s.c||"USD";if(s.rules&&s.rules.length)rules=s.rules}}catch(e){}}
+function load(){try{var s=JSON.parse(localStorage.getItem("fm2")||"null");if(s){$("inc").value=s.i||"";$("exp").value=s.e||"";$("ret").value=s.r||"7";if(s.c){$("cur").value=s.c.toUpperCase();if(!$("cur").value)$("cur").value="USD"}if(s.rules&&s.rules.length)rules=s.rules}}catch(e){}}
 var tt;function toast(m){var t=$("toast");t.textContent=m;t.className="toast on";clearTimeout(tt);tt=setTimeout(function(){t.className="toast"},1400)}
 function copy(txt){try{navigator.clipboard.writeText(txt).then(function(){toast("Copied "+txt)},function(){toast(txt)})}catch(e){toast(txt)}}
 function find(id){for(var i=0;i<rules.length;i++)if(rules[i].id===id)return rules[i]}
@@ -221,7 +231,8 @@ $("rules").addEventListener("click",function(e){
 $("add").onclick=function(){rules.push({id:"c"+Date.now(),t:"New rule",m:.1,b:"i",s:0,d:""});build();render();var r=$("rules").lastChild;if(r&&r.scrollIntoView)r.scrollIntoView({block:"center"})};
 $("rst").onclick=function(){rules=defaults();$("ret").value="7";build();render();toast("Reset to default rules")};
 $("tg").onclick=function(){$("set").classList.toggle("on");$("tg").textContent=$("set").classList.contains("on")?"⚙ Hide settings":"⚙ Settings"};
-["inc","exp","ret","cur"].forEach(function(i){$(i).addEventListener("input",render)});
+["inc","exp","ret"].forEach(function(i){$(i).addEventListener("input",render)});
+$("cur").addEventListener("change",render);
 load();build();render();
 })();
 </script>
