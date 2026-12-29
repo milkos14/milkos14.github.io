@@ -8155,6 +8155,49 @@ a.credit {
   margin-bottom: 9px;
 }
 
+.cc-ds-mock-hero-flex {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  gap: 10px;
+}
+
+.cc-ds-mock-hero-text {
+  min-width: 0;
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
+}
+
+.cc-ds-mock-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  object-fit: contain;
+  background: #ffffff;
+  border: 1px solid #d8e1ec;
+}
+
+.cc-ds-mock-logo {
+  width: 68px;
+  height: 68px;
+  -webkit-box-flex: 0;
+      -ms-flex: none;
+          flex: none;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 4px;
+  object-fit: contain;
+  -webkit-box-shadow: 0 4px 10px rgba(14, 39, 66, 0.14);
+          box-shadow: 0 4px 10px rgba(14, 39, 66, 0.14);
+}
+
 .cc-ds-mock-badge {
   display: inline-block;
   font-size: 9px;
